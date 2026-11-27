@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sosial — NusaStat</title>
+<meta name="description" content="Kemiskinan 8,25% (September 2025), IPM 75,90, dan rasio Gini 0,363. Sumber: BPS.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Sosial</h1>
+      <p class="lede">Tiga ukuran kesejahteraan sekaligus: <strong>kemiskinan 8,25%</strong>, <strong>IPM 75,90</strong> (kategori tinggi), dan <strong>rasio Gini 0,363</strong> — semuanya per 2025.</p>
+    </div>
+
+    <div data-tab-group>
+      <div class="tabs" role="tablist" aria-label="Topik sosial">
+        <button type="button" data-tab="poverty" class="active" aria-selected="true">Kemiskinan</button>
+        <button type="button" data-tab="hdi" aria-selected="false">Pembangunan manusia</button>
+        <button type="button" data-tab="gini" aria-selected="false">Ketimpangan</button>
+      </div>
+
+      <section data-panel="poverty">
+        <div class="grid-2">
+          <article class="card">
+            <p class="chart-title">Persentase penduduk miskin, September</p>
+            <p class="chart-sub">Persen · BPS, 2020–2025</p>
+            <canvas id="chart-poverty" class="chart" aria-label="Grafik persentase penduduk miskin 2020 sampai 2025"></canvas>
+            <p class="source">September 2025: 8,25%, atau 23,36 juta jiwa — terendah dalam sejarah pencatatan BPS.</p>
+          </article>
+          <article class="card">
+            <h2 style="margin-top:0">Siapa yang dihitung miskin?</h2>
+            <p>BPS memakai garis kemiskinan: rupiah minimum per orang per bulan untuk memenuhi kebutuhan makanan (2.100 kkal per hari) dan bukan makanan. Pada September 2025 garisnya Rp641.443 per kapita per bulan.</p>
+            <p>Turunnya angka kemiskinan dari 10,19% (2020) ke 8,25% (2025) terjadi bersamaan dengan pemulihan ekonomi pasca-pandemi dan bantuan sosial yang berlanjut.</p>
+            <div class="table-tools" style="margin-top:14px">
+              <button type="button" class="btn small" id="poverty-csv">Unduh CSV</button>
+            </div>
+            <div class="table-scroll">
+              <table class="sortable" id="poverty-table">
+                <thead>
+                  <tr>
+                    <th data-sort="year" data-type="number">Tahun (September)</th>
+                    <th class="num" data-sort="rate" data-type="number">Miskin (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="poverty-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section data-panel="hdi" hidden>
+        <div class="grid-2">
+          <article class="card">
+            <p class="chart-title">Indeks Pembangunan Manusia</p>
+            <p class="chart-sub">Skala 0–100 · BPS, 2020–2025</p>
+            <canvas id="chart-hdi" class="chart" aria-label="Grafik IPM 2020 sampai 2025"></canvas>
+            <p class="source">IPM 2025: 75,90 — naik 0,88 poin dari 2024 (75,02). Kategori: tinggi.</p>
+          </article>
+          <article class="card">
+            <h2 style="margin-top:0">Tiga dimensi IPM 2025</h2>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Dimensi</th><th>Indikator</th><th class="num">Nilai 2025</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Umur panjang &amp; hidup sehat</td><td>Umur harapan hidup saat lahir</td><td class="num">74,47 tahun</td></tr>
+                  <tr><td>Pengetahuan</td><td>Harapan lama sekolah</td><td class="num">13,30 tahun</td></tr>
+                  <tr><td>Pengetahuan</td><td>Rata-rata lama sekolah</td><td class="num">9,07 tahun</td></tr>
+                  <tr><td>Standar hidup layak</td><td>Pengeluaran per kapita disesuaikan</td><td class="num">Rp12.802 ribu/tahun</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source">Sumber: BPS, Indeks Pembangunan Manusia 2025 (rilis 5 November 2025). Semua komponen naik dibanding 2024.</p>
+          </article>
+        </div>
+      </section>
+
+      <section data-panel="gini" hidden>
+        <div class="grid-2">
+          <article class="card">
+            <h2 style="margin-top:0">Rasio Gini: 0,363</h2>
+            <p>Rasio Gini September 2025 tercatat <strong>0,363</strong> — dalam rentang 0 (semua orang berpengeluaran sama) sampai 1 (satu orang menguasai semuanya). Angka ini turun dari 0,381 pada September 2024.</p>
+            <p>Artinya: ketimpangan pengeluaran penduduk Indonesia berada di level <strong>sedang</strong>. Pertumbuhan ekonomi 5% setahun belum menggeser angka ini secara berarti — itulah kenapa Gini dibaca bersama IPM dan kemiskinan, bukan sendirian.</p>
+            <p class="source">Sumber: BPS, Berita Resmi Statistik Gini Ratio September 2025.</p>
+          </article>
+          <article class="card">
+            <h2 style="margin-top:0">Cara membaca 0,363</h2>
+            <ul class="tight">
+              <li><strong>Di bawah 0,3</strong> — ketimpangan rendah.</li>
+              <li><strong>0,3–0,4</strong> — ketimpangan sedang. Indonesia ada di sini.</li>
+              <li><strong>Di atas 0,4</strong> — ketimpangan tinggi, rawan ketegangan sosial.</li>
+              <li>Gini kota lebih tinggi dari desa: kesenjangan paling terasa di perkotaan.</li>
+            </ul>
+            <p class="source">BPS mengukur Gini dari pengeluaran, bukan dari pendapatan atau kekayaan — ketimpangan kekayaan biasanya lebih besar.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { POVERTY, HDI } from './data.js';
+import { drawLine } from './charts.js';
+import { initCommon, enableCsvDownload } from './site.js';
+
+initCommon();
+drawLine(document.getElementById('chart-poverty'), POVERTY.series, { color: '#0e7c86', showValues: true, yMin: 8, yMax: 11 });
+drawLine(document.getElementById('chart-hdi'), HDI.series, { color: '#e8a33d', showValues: true, yMin: 70, yMax: 77 });
+
+const body = document.getElementById('poverty-body');
+POVERTY.series.forEach((p) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td data-key="year">${p.year}</td>` +
+    `<td class="num" data-key="rate">${p.value.toFixed(2).replace('.', ',')}</td>`;
+  body.appendChild(tr);
+});
+enableCsvDownload('poverty-csv', 'poverty-table', 'nusastat-kemiskinan-2020-2025.csv');
+</script>
+</body>
+</html>

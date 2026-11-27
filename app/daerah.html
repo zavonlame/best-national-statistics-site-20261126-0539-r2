@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daerah — NusaStat</title>
+<meta name="description" content="38 provinsi Indonesia 2025: Jawa Barat 50,94 juta jiwa, Jawa Timur 42,11 juta, Jawa Tengah 38,26 juta. Bandingkan provinsi. Sumber: BPS.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Daerah</h1>
+      <p class="lede">Indonesia punya 38 provinsi, tapi 10 provinsi terbesar sudah menampung <strong>72,17%</strong> penduduk. Bandingkan dua provinsi mana pun, cari, urutkan, atau unduh tabelnya.</p>
+    </div>
+
+    <section class="card">
+      <h2 style="margin-top:0">Bandingkan dua provinsi</h2>
+      <div class="compare">
+        <div>
+          <label for="cmp-a">Provinsi pertama</label>
+          <select id="cmp-a"></select>
+        </div>
+        <div>
+          <label for="cmp-b">Provinsi kedua</label>
+          <select id="cmp-b"></select>
+        </div>
+      </div>
+      <p id="cmp-result" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>38 provinsi, 2025</h2>
+      <p class="section-note">Penduduk (juta jiwa), pangsa nasional, dan IPM. Klik judul kolom untuk mengurutkan.</p>
+      <div class="table-tools">
+        <label> Cari provinsi <input type="search" id="daerah-search" placeholder="misalnya: Sulawesi" aria-label="Cari provinsi"></label>
+        <button type="button" class="btn small" id="daerah-csv">Unduh CSV</button>
+      </div>
+      <div class="card table-scroll">
+        <table class="sortable" id="daerah-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Provinsi</th>
+              <th class="num" data-sort="pop" data-type="number">Penduduk (juta)</th>
+              <th class="num" data-sort="share" data-type="number">Pangsa (%)</th>
+              <th class="num" data-sort="ipm" data-type="number">IPM 2025</th>
+            </tr>
+          </thead>
+          <tbody id="daerah-body"></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Total 38 provinsi</strong></td>
+              <td class="num" id="daerah-total-pop"></td>
+              <td class="num" id="daerah-total-share"></td>
+              <td class="num">—</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p id="daerah-search-empty" class="source" hidden>Tidak ada provinsi yang cocok dengan pencarian Anda.</p>
+      </div>
+      <p class="source">Sumber: BPS, SUPAS 2025 (penduduk) dan IPM 2025. Jumlah baris tabel 284,65 juta — total SUPAS 2025 adalah 284,67 juta; selisihnya pembulatan dua desimal. Kepadatan per provinsi: lihat grafik Kepadatan di Jawa di bawah.</p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <p class="chart-title">Penduduk 10 provinsi terbesar</p>
+        <p class="chart-sub">Juta jiwa · BPS 2025</p>
+        <canvas id="chart-provinces" class="chart tall" aria-label="Grafik batang horizontal 10 provinsi terbesar"></canvas>
+      </article>
+      <article class="card">
+        <p class="chart-title">Kepadatan di Jawa</p>
+        <p class="chart-sub">Jiwa/km² · BPS 2025</p>
+        <canvas id="chart-density" class="chart tall" aria-label="Grafik batang horizontal kepadatan provinsi di Jawa"></canvas>
+        <p class="source">DKI Jakarta 16.233 jiwa/km² — lebih dari 100 kali kepadatan nasional (149 jiwa/km²).</p>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { POPULATION } from './data.js';
+import { PROVINCES, shareOf } from './provinces.js';
+import { drawHBars } from './charts.js';
+import { initCommon, enableProvinceSearch, enableProvinceCompare, enableCsvDownload } from './site.js';
+
+initCommon();
+const ranked = [...PROVINCES].sort((a, b) => b.pop - a.pop);
+const body = document.getElementById('daerah-body');
+ranked.forEach((p, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td data-key="name">${i + 1}. ${p.name}</td>` +
+    `<td class="num" data-key="pop">${p.pop.toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="share">${shareOf(p.pop).toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="ipm">${String(p.ipm).replace('.', ',')}</td>`;
+  body.appendChild(tr);
+});
+const totalPop = ranked.reduce((s, p) => s + p.pop, 0);
+document.getElementById('daerah-total-pop').textContent = totalPop.toFixed(2).replace('.', ',');
+document.getElementById('daerah-total-share').textContent = shareOf(totalPop).toFixed(2).replace('.', ',');
+enableProvinceSearch('daerah-search', 'daerah-table');
+enableProvinceCompare();
+enableCsvDownload('daerah-csv', 'daerah-table', 'nusastat-provinsi-2025.csv');
+
+drawHBars(document.getElementById('chart-provinces'),
+  POPULATION.topProvinces.map((p) => ({ label: p.name, value: p.pop })), { suffix: ' jt' });
+drawHBars(document.getElementById('chart-density'),
+  POPULATION.javaDensity.map((p) => ({ label: p.name, value: p.density, color: p.name === 'DKI Jakarta' ? '#d95f4b' : '#0e7c86' })));
+</script>
+</body>
+</html>

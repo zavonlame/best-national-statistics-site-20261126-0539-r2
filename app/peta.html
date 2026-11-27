@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta — NusaStat</title>
+<meta name="description" content="Peta petak 38 provinsi Indonesia 2025: IPM dan penduduk per provinsi. Klik petak untuk angkanya. Sumber: BPS.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Peta 38 provinsi</h1>
+      <p class="lede">Satu petak untuk satu provinsi, disusun mengikuti letak geografisnya. Warnai menurut IPM atau penduduk, lalu klik petak mana pun untuk melihat angkanya.</p>
+    </div>
+
+    <section class="card">
+      <div class="seg" id="map-toggle" role="group" aria-label="Indikator peta">
+        <button type="button" data-indicator="ipm" class="active">IPM 2025</button>
+        <button type="button" data-indicator="pop">Penduduk 2025</button>
+      </div>
+      <svg id="tile-map" class="tilemap large" aria-label="Peta petak 38 provinsi Indonesia"></svg>
+      <p class="legend" id="map-legend"></p>
+      <p class="source">Peta petak (tile map): tiap provinsi digambar sebagai satu petak yang sama besar, bukan bentuk wilayah sebenarnya — supaya provinsi kecil seperti DKI Jakarta tetap terlihat. Barat di kiri, timur di kanan, utara di atas. Sumber: BPS, IPM 2025 (5 November 2025) dan SUPAS 2025.</p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 style="margin-top:0" id="detail-name">Indonesia</h2>
+        <p class="section-note" id="detail-sub">Angka nasional 2025 — klik petak di peta untuk angka provinsi.</p>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin:0">
+          <article class="kpi">
+            <p class="kpi-label">IPM</p>
+            <p class="kpi-value" id="detail-ipm">75,90</p>
+            <p class="kpi-note" id="detail-ipm-note">Kategori tinggi</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi-label">Penduduk</p>
+            <p class="kpi-value" id="detail-pop">284,4 <small>juta</small></p>
+            <p class="kpi-note" id="detail-pop-note">100% Indonesia</p>
+          </article>
+        </div>
+      </article>
+      <article class="card">
+        <h2 style="margin-top:0">Yang terlihat dari peta</h2>
+        <ul class="tight">
+          <li><strong>Tiga provinsi sangat tinggi</strong> (IPM ≥ 80): DKI Jakarta 85,05, DI Yogyakarta 82,48, Kepulauan Riau 80,53.</li>
+          <li><strong>Jurang timur–barat:</strong> Papua Pegunungan 54,91 — 30,14 poin di bawah DKI Jakarta, dan satu-satunya provinsi berkategori rendah.</li>
+          <li><strong>Penduduk menumpuk di Jawa:</strong> tiga petak paling gelap — Jawa Barat, Jawa Timur, Jawa Tengah — menampung 46,16% penduduk.</li>
+          <li><strong>Kalimantan Timur dan Bali</strong> nyaris menyentuh 80 (79,39 dan 79,37) — dua provinsi berikutnya yang akan naik kategori.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>IPM 2025 semua provinsi, dari tertinggi</h2>
+      <p class="section-note">Klik judul kolom untuk mengurutkan, atau unduh tabelnya.</p>
+      <div class="table-tools">
+        <button type="button" class="btn small" id="ipm-csv">Unduh CSV</button>
+      </div>
+      <div class="card table-scroll">
+        <table class="sortable" id="ipm-table">
+          <thead>
+            <tr>
+              <th data-sort="rank" data-type="number">Peringkat</th>
+              <th data-sort="name">Provinsi</th>
+              <th class="num" data-sort="ipm" data-type="number">IPM</th>
+              <th data-sort="cat">Kategori</th>
+              <th class="num" data-sort="pop" data-type="number">Penduduk (juta)</th>
+            </tr>
+          </thead>
+          <tbody id="ipm-body"></tbody>
+        </table>
+      </div>
+      <p class="source">Sumber: BPS, Indeks Pembangunan Manusia 2025 (rilis 5 November 2025); penduduk SUPAS 2025.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { PROVINCES, NATIONAL_POP, ipmCategory, shareOf } from './provinces.js';
+import { renderTileMap, MAP_LEGENDS } from './map.js';
+import { initCommon, enableCsvDownload } from './site.js';
+
+initCommon();
+
+const nameEl = document.getElementById('detail-name');
+const subEl = document.getElementById('detail-sub');
+const ipmEl = document.getElementById('detail-ipm');
+const ipmNoteEl = document.getElementById('detail-ipm-note');
+const popEl = document.getElementById('detail-pop');
+const popNoteEl = document.getElementById('detail-pop-note');
+
+function showProvince(p) {
+  nameEl.textContent = p.name;
+  subEl.textContent = `IPM ${String(p.ipm).replace('.', ',')} — kategori ${ipmCategory(p.ipm).toLowerCase()}, SUPAS 2025.`;
+  ipmEl.textContent = String(p.ipm).replace('.', ',');
+  ipmNoteEl.textContent = `Kategori ${ipmCategory(p.ipm).toLowerCase()}`;
+  popEl.innerHTML = `${String(p.pop).replace('.', ',')} <small>juta</small>`;
+  popNoteEl.textContent = `${shareOf(p.pop).toFixed(2).replace('.', ',')}% penduduk Indonesia`;
+}
+
+const legend = document.getElementById('map-legend');
+function drawLegend(indicator) {
+  legend.innerHTML = '';
+  MAP_LEGENDS[indicator].forEach((item) => {
+    const span = document.createElement('span');
+    span.innerHTML = `<span class="sw" style="background:${item.color}"></span>${item.label}`;
+    legend.appendChild(span);
+  });
+}
+
+let indicator = 'ipm';
+const recolor = renderTileMap(document.getElementById('tile-map'), { indicator, large: true, onSelect: showProvince });
+drawLegend(indicator);
+
+const toggle = document.getElementById('map-toggle');
+toggle.querySelectorAll('[data-indicator]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    toggle.querySelectorAll('[data-indicator]').forEach((b) => b.classList.toggle('active', b === btn));
+    indicator = btn.dataset.indicator;
+    recolor(indicator);
+    drawLegend(indicator);
+  });
+});
+
+const ranked = [...PROVINCES].sort((a, b) => b.ipm - a.ipm);
+const body = document.getElementById('ipm-body');
+ranked.forEach((p, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td data-key="rank">${i + 1}</td>` +
+    `<td data-key="name">${p.name}</td>` +
+    `<td class="num" data-key="ipm">${String(p.ipm).replace('.', ',')}</td>` +
+    `<td data-key="cat">${ipmCategory(p.ipm)}</td>` +
+    `<td class="num" data-key="pop">${String(p.pop).replace('.', ',')}</td>`;
+  body.appendChild(tr);
+});
+enableCsvDownload('ipm-csv', 'ipm-table', 'nusastat-ipm-provinsi-2025.csv');
+</script>
+</body>
+</html>

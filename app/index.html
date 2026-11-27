@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaStat — Portal Statistik Indonesia</title>
+<meta name="description" content="Portal statistik Indonesia: penduduk, ekonomi, ketenagakerjaan, harga, dan pembangunan manusia, dengan angka resmi BPS tahun 2025.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="edition">Edisi Data 2025</span>
+    <h1>Indonesia dalam <em>angka</em>, lengkap dan bisa diverifikasi.</h1>
+    <p>284,4 juta penduduk, ekonomi Rp23.821 triliun — semua indikator yang membentuknya, dari satu tempat, dengan sumber dan tahun yang jelas.</p>
+    <div class="hero-cta">
+      <a class="btn" href="peta.html">Lihat peta 2025</a>
+      <a class="btn ghost" href="ekonomi.html">Lihat ekonomi 2025</a>
+    </div>
+  </div>
+</section>
+<div class="batik" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="kpi-grid">
+      <article class="kpi">
+        <p class="kpi-label">Penduduk</p>
+        <p class="kpi-value">284,4</p>
+        <p class="kpi-note">Juta jiwa · 2025; 55,69% di Jawa.</p>
+        <a class="kpi-link" href="penduduk.html">Penduduk →</a>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">PDB</p>
+        <p class="kpi-value">Rp23.821</p>
+        <p class="kpi-note">Triliun · +5,11% di 2025.</p>
+        <a class="kpi-link" href="ekonomi.html">Ekonomi →</a>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">PDB per kapita</p>
+        <p class="kpi-value">US$5.083</p>
+        <p class="kpi-note">Setara Rp83,70 juta/tahun.</p>
+        <a class="kpi-link" href="ekonomi.html">Ekonomi →</a>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Inflasi</p>
+        <p class="kpi-value">2,92<small>%</small></p>
+        <p class="kpi-note">Desember 2025; IHK 109,92.</p>
+        <a class="kpi-link" href="harga.html">Harga →</a>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Pengangguran</p>
+        <p class="kpi-value">4,85<small>%</small></p>
+        <p class="kpi-note">Agustus 2025; 7,46 juta.</p>
+        <a class="kpi-link" href="ketenagakerjaan.html">Ketenagakerjaan →</a>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Kemiskinan</p>
+        <p class="kpi-value">8,25<small>%</small></p>
+        <p class="kpi-note">September 2025; 23,36 juta.</p>
+        <a class="kpi-link" href="sosial.html">Sosial →</a>
+      </article>
+    </div>
+
+    <section class="cover">
+      <div class="grid-2">
+        <article class="card">
+          <p class="chart-title">PDB atas dasar harga berlaku</p>
+          <p class="chart-sub">Rp triliun, 2015–2025 · Sumber: BPS</p>
+          <canvas id="chart-gdp" class="chart" aria-label="Grafik garis PDB 2015 sampai 2025"></canvas>
+          <p class="legend"><span><span class="sw" style="background:#0e7c86"></span>PDB nominal — Rp23.821 triliun pada 2025</span></p>
+        </article>
+        <article class="card">
+          <p class="chart-title">Peta kualitas hidup, 2025</p>
+          <p class="chart-sub">IPM per provinsi · Sumber: BPS</p>
+          <svg id="mini-map" class="tilemap" aria-label="Peta petak IPM 38 provinsi"></svg>
+          <p class="legend" id="mini-legend"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <p class="chart-title">Indeks Pembangunan Manusia</p>
+        <p class="chart-sub">Skala 0–100, 2020–2025 · Sumber: BPS</p>
+        <canvas id="chart-hdi" class="chart" aria-label="Grafik garis IPM 2020 sampai 2025"></canvas>
+        <p class="legend"><span><span class="sw" style="background:#e8a33d"></span>IPM 75,90 pada 2025 — tertinggi DKI Jakarta 85,05</span></p>
+      </article>
+      <article class="card">
+        <h2>Rilis BPS yang dipakai situs ini</h2>
+        <p class="section-note">Setiap angka di NusaStat merujuk ke satu rilis di bawah ini.</p>
+        <ul class="release-list" id="release-list"></ul>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Cara memakai situs ini</h2>
+        <ul class="tight">
+          <li><strong>Mencari satu angka?</strong> Mulai dari kartu di atas, lalu buka halamannya untuk deret lengkap.</li>
+          <li><strong>Membandingkan daerah?</strong> Halaman <a href="daerah.html">Daerah</a> punya tabel 38 provinsi yang bisa dicari, diurutkan, dan dibandingkan dua-dua — atau buka <a href="peta.html">Peta</a> untuk melihat sebarannya.</li>
+          <li><strong>Butuh datanya?</strong> Setiap tabel bisa diunduh sebagai CSV dengan satu klik.</li>
+          <li><strong>Memeriksa kebenaran?</strong> Halaman <a href="sumber.html">Sumber</a> memuat asal setiap angka, tahun, dan cara kami menghitung turunan.</li>
+        </ul>
+        <div class="callout" style="margin-top:16px">
+          <p><strong>Catatan jujur:</strong> semua angka di sini adalah angka 2025. Tahun rujukan sebelumnya, 2024, masih ada di dalam deret tiap grafik supaya perubahannya terlihat.</p>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Yang baru di edisi 2025</h2>
+        <ul class="tight">
+          <li><strong>Semua angka diperbarui ke 2025</strong> — PDB tumbuh 5,11%, IPM 75,90, kemiskinan 8,25%, pengangguran 4,85%.</li>
+          <li><strong>Halaman Peta baru</strong> — 38 provinsi dalam satu peta petak, diwarnai menurut IPM atau penduduk, klik petak untuk angkanya.</li>
+          <li><strong>Tabel 38 provinsi</strong> di Penduduk dan Daerah — lengkap, bisa dicari dan diurutkan, jumlahnya dijumlahkan di bawah tabel.</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { GDP, HDI, RELEASES } from './data.js';
+import { drawLine } from './charts.js';
+import { renderTileMap, MAP_LEGENDS } from './map.js';
+import { initCommon } from './site.js';
+
+initCommon();
+drawLine(document.getElementById('chart-gdp'), GDP.nominalSeries, { color: '#0e7c86', showValues: false, unit: 'Rp triliun' });
+drawLine(document.getElementById('chart-hdi'), HDI.series, { color: '#e8a33d', showValues: true, yMin: 70, yMax: 77 });
+
+renderTileMap(document.getElementById('mini-map'), { indicator: 'ipm', labels: false });
+const legend = document.getElementById('mini-legend');
+MAP_LEGENDS.ipm.forEach((item) => {
+  const span = document.createElement('span');
+  span.innerHTML = `<span class="sw" style="background:${item.color}"></span>${item.label}`;
+  legend.appendChild(span);
+});
+
+const list = document.getElementById('release-list');
+RELEASES.forEach((r) => {
+  const li = document.createElement('li');
+  const left = document.createElement('span');
+  left.innerHTML = `<strong>${r.title}</strong><br>${r.detail}`;
+  const when = document.createElement('span');
+  when.className = 'when';
+  when.textContent = r.when;
+  li.append(left, when);
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>

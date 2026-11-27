@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekonomi — NusaStat</title>
+<meta name="description" content="PDB Indonesia Rp23.821 triliun tahun 2025, tumbuh 5,11%, PDB per kapita US$5.083, dan neraca perdagangan. Sumber: BPS.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Ekonomi</h1>
+      <p class="lede">Perekonomian Indonesia 2025 bernilai <strong>Rp23.821 triliun</strong> dan tumbuh <strong>5,11%</strong> — lebih cepat dari 2024 (5,03%). PDB per kapita mencapai <strong>US$5.083,40</strong>.</p>
+    </div>
+
+    <section class="grid-2">
+      <article class="card">
+        <p class="chart-title">PDB atas dasar harga berlaku</p>
+        <p class="chart-sub">Rp triliun · BPS</p>
+        <div class="seg" id="gdp-range" role="group" aria-label="Rentang tahun">
+          <button type="button" data-chart="all" class="active">2015–2025</button>
+          <button type="button" data-chart="recent">2020–2025</button>
+        </div>
+        <canvas id="chart-gdp" class="chart" aria-label="Grafik PDB 2015 sampai 2025"></canvas>
+      </article>
+      <article class="card">
+        <p class="chart-title">Pertumbuhan ekonomi (yoy)</p>
+        <p class="chart-sub">Persen · BPS — kontraksi 2020 terlihat jelas</p>
+        <canvas id="chart-growth" class="chart tall" aria-label="Grafik pertumbuhan ekonomi 2015 sampai 2025"></canvas>
+        <p class="legend"><span><span class="sw" style="background:#d95f4b"></span>2020: −2,07% (pandemi)</span><span><span class="sw" style="background:#4c9a6c"></span>2022: 5,31% (pemulihan)</span></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Perdagangan luar negeri</h2>
+      <p class="section-note">Ekspor 2025 mencapai US$282,91 miliar dan impor US$241,86 miliar — surplus US$41,05 miliar, tahun keenam berturut-turut neraca dagang surplus.</p>
+      <div class="grid-2">
+        <article class="card">
+          <p class="chart-title">Ekspor vs impor, 2020–2025</p>
+          <p class="chart-sub">Miliar US$ · BPS</p>
+          <canvas id="chart-trade" class="chart" aria-label="Grafik ekspor dan impor 2020 sampai 2025"></canvas>
+          <p class="legend"><span><span class="sw" style="background:#0e7c86"></span>Ekspor</span><span><span class="sw" style="background:#e8a33d"></span>Impor</span></p>
+        </article>
+        <article class="card">
+          <p class="chart-title">Neraca perdagangan</p>
+          <p class="chart-sub">Miliar US$ · klik judul kolom untuk mengurutkan</p>
+          <div class="table-tools">
+            <button type="button" class="btn small" id="trade-csv">Unduh CSV</button>
+          </div>
+          <div class="table-scroll">
+            <table class="sortable" id="trade-table">
+              <thead>
+                <tr>
+                  <th data-sort="year" data-type="number">Tahun</th>
+                  <th class="num" data-sort="exports" data-type="number">Ekspor</th>
+                  <th class="num" data-sort="imports" data-type="number">Impor</th>
+                  <th class="num" data-sort="balance" data-type="number">Surplus</th>
+                </tr>
+              </thead>
+              <tbody id="trade-body"></tbody>
+            </table>
+          </div>
+          <p class="source">Sumber: BPS, Perkembangan Ekspor dan Impor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout">
+        <p><strong>Kenapa PDB per kapita penting?</strong> PDB dibagi penduduk memberi gambaran kasar pendapatan per orang: Rp83,70 juta per tahun, atau sekitar Rp7,0 juta per bulan pada 2025. Angka ini naik dari Rp78,62 juta pada 2024, tapi tetap jauh di bawah negara tetangga seperti Malaysia — perbandingan yang bisa Anda hitung sendiri dari angka di halaman ini.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { GDP, TRADE } from './data.js';
+import { drawLine, drawBars, drawTwoLines, PALETTE } from './charts.js';
+import { initCommon, enableChartToggle, enableCsvDownload } from './site.js';
+
+initCommon();
+const gdpCanvas = document.getElementById('chart-gdp');
+const renderGdp = (kind) => {
+  const series = kind === 'recent' ? GDP.nominalSeries.slice(5) : GDP.nominalSeries;
+  drawLine(gdpCanvas, series, { color: '#0e7c86', showValues: false });
+};
+renderGdp('all');
+enableChartToggle('gdp-range', renderGdp);
+
+const growth = GDP.growthSeries.map((p) => ({
+  ...p,
+  color: p.value < 0 ? PALETTE.coral : p.value >= 5.3 ? PALETTE.green : PALETTE.teal,
+}));
+drawBars(document.getElementById('chart-growth'), growth, { showValues: true, yMin: -3, yMax: 6 });
+
+const years = TRADE.series.map((r) => ({ year: r.year, value: r.exports }));
+const imports = TRADE.series.map((r) => ({ year: r.year, value: r.imports }));
+drawTwoLines(document.getElementById('chart-trade'), years, imports, {});
+
+const body = document.getElementById('trade-body');
+TRADE.series.forEach((r) => {
+  const tr = document.createElement('tr');
+  const bal = (r.exports - r.imports).toFixed(2).replace('.', ',');
+  tr.innerHTML =
+    `<td data-key="year">${r.year}</td>` +
+    `<td class="num" data-key="exports">${r.exports.toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="imports">${r.imports.toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="balance">${bal}</td>`;
+  body.appendChild(tr);
+});
+enableCsvDownload('trade-csv', 'trade-table', 'nusastat-perdagangan-2020-2025.csv');
+</script>
+</body>
+</html>

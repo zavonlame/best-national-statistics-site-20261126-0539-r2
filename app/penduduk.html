@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penduduk — NusaStat</title>
+<meta name="description" content="Jumlah penduduk Indonesia 284,4 juta jiwa (2025), 38 provinsi, dan kepadatan penduduk. Sumber: BPS.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Penduduk</h1>
+      <p class="lede">Indonesia berpenduduk <strong>284,4 juta jiwa</strong> pada pertengahan 2025 dan tumbuh 1,01% setahun. Lebih dari separuh penduduk tinggal di Jawa, pulau yang luasnya hanya sekitar 7% wilayah Indonesia.</p>
+    </div>
+
+    <section class="grid-2">
+      <article class="card">
+        <p class="chart-title">Jumlah penduduk, 2015–2025</p>
+        <p class="chart-sub">Juta jiwa · Sensus 2020 dan proyeksi BPS</p>
+        <div class="seg" id="pop-toggle" role="group" aria-label="Jenis grafik">
+          <button type="button" data-chart="line" class="active">Garis</button>
+          <button type="button" data-chart="bars">Batang</button>
+        </div>
+        <canvas id="chart-pop" class="chart" aria-label="Grafik jumlah penduduk 2015 sampai 2025"></canvas>
+        <p class="source">Sumber: BPS, proyeksi penduduk 2020–2050 (pertengahan tahun).</p>
+      </article>
+      <article class="card">
+        <p class="chart-title">Jawa vs luar Jawa</p>
+        <p class="chart-sub">Persebaran penduduk 2025 · BPS</p>
+        <canvas id="chart-java" class="chart" aria-label="Donat persebaran penduduk Jawa dan luar Jawa"></canvas>
+        <p class="legend"><span><span class="sw" style="background:#0e7c86"></span>Jawa — 55,69%</span><span><span class="sw" style="background:#e8a33d"></span>Luar Jawa — 44,31%</span></p>
+        <p class="source">Kepadatan nasional: 149 jiwa/km². DKI Jakarta: 16.233 jiwa/km².</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>38 provinsi, dari yang terbesar</h2>
+      <p class="section-note">Semua provinsi, bukan hanya 10 terbesar: sepuluh pertama menampung 72,17% penduduk Indonesia. Klik judul kolom untuk mengurutkan, ketik di kotak cari untuk menyaring, atau unduh tabelnya.</p>
+      <div class="table-tools">
+        <label> Cari provinsi <input type="search" id="prov-search" placeholder="misalnya: Jawa Barat" aria-label="Cari provinsi"></label>
+        <button type="button" class="btn small" id="prov-csv">Unduh CSV</button>
+      </div>
+      <div class="card table-scroll">
+        <table class="sortable" id="prov-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Provinsi</th>
+              <th class="num" data-sort="pop" data-type="number">Penduduk (juta jiwa)</th>
+              <th class="num" data-sort="share" data-type="number">Pangsa (%)</th>
+              <th class="num" data-sort="ipm" data-type="number">IPM 2025</th>
+            </tr>
+          </thead>
+          <tbody id="prov-body"></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Total 38 provinsi</strong></td>
+              <td class="num" id="prov-total-pop"></td>
+              <td class="num" id="prov-total-share"></td>
+              <td class="num">—</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p id="prov-search-empty" class="source" hidden>Tidak ada provinsi yang cocok dengan pencarian Anda.</p>
+      </div>
+      <p class="source">Sumber: BPS, SUPAS 2025 (penduduk) dan IPM 2025. Pangsa dihitung terhadap total nasional 284,4 juta jiwa (proyeksi BPS). Jumlah baris tabel adalah 284,65 juta — total SUPAS 2025 adalah 284,67 juta; selisihnya pembulatan dua desimal, dan selisih 0,08% terhadap proyeksi berasal dari instrumen BPS yang berbeda (lihat Sumber).</p>
+    </section>
+
+    <section>
+      <h2>Apa yang dibaca dari angka ini</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Tumbuh tapi melambat</h3>
+          <p>Dari 255,5 juta jiwa pada 2015 menjadi 284,4 juta pada 2025 — tambah 28,9 juta jiwa dalam sepuluh tahun. Laju tumbuhnya 1,01% per tahun, lebih lambat dari satu dekade sebelumnya.</p>
+        </article>
+        <article class="card">
+          <h3>Terkonsentrasi di Jawa</h3>
+          <p>Tiga provinsi — Jawa Barat, Jawa Timur, Jawa Tengah — saja sudah 46,16% penduduk. Itu sebabnya kepadatan DKI Jakarta (16.233 jiwa/km²) lebih dari seratus kali lipat kepadatan nasional (149 jiwa/km²).</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { POPULATION } from './data.js';
+import { PROVINCES, shareOf } from './provinces.js';
+import { drawLine, drawBars, drawDonut } from './charts.js';
+import { initCommon, enableProvinceSearch, enableChartToggle, enableCsvDownload } from './site.js';
+
+initCommon();
+const canvas = document.getElementById('chart-pop');
+const renderPop = (kind) => {
+  if (kind === 'bars') drawBars(canvas, POPULATION.series, { showValues: false });
+  else drawLine(canvas, POPULATION.series, { showValues: false, yMin: 240, yMax: 300 });
+};
+renderPop('line');
+enableChartToggle('pop-toggle', renderPop);
+
+drawDonut(document.getElementById('chart-java'), [
+  { value: 55.69, color: '#0e7c86' },
+  { value: 44.31, color: '#e8a33d' },
+], { center: '55,69%', centerSub: 'di Jawa' });
+
+const ranked = [...PROVINCES].sort((a, b) => b.pop - a.pop);
+const body = document.getElementById('prov-body');
+ranked.forEach((p, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td data-key="name">${i + 1}. ${p.name}</td>` +
+    `<td class="num" data-key="pop">${p.pop.toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="share">${shareOf(p.pop).toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="ipm">${String(p.ipm).replace('.', ',')}</td>`;
+  body.appendChild(tr);
+});
+const totalPop = ranked.reduce((s, p) => s + p.pop, 0);
+document.getElementById('prov-total-pop').textContent = totalPop.toFixed(2).replace('.', ',');
+document.getElementById('prov-total-share').textContent = shareOf(totalPop).toFixed(2).replace('.', ',');
+enableProvinceSearch('prov-search', 'prov-table');
+enableCsvDownload('prov-csv', 'prov-table', 'nusastat-penduduk-provinsi-2025.csv');
+</script>
+</body>
+</html>

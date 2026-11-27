@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketenagakerjaan — NusaStat</title>
+<meta name="description" content="Tingkat pengangguran terbuka 4,85% (Agustus 2025), angkatan kerja 154,00 juta jiwa, dan TPAK 70,59%. Sumber: BPS Sakernas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e8a33d"/><rect x="9" y="20" width="5" height="12" rx="1.5" fill="#083038"/><rect x="17.5" y="14" width="5" height="18" rx="1.5" fill="#0c4a56"/><rect x="26" y="8" width="5" height="24" rx="1.5" fill="#0e7c86"/></svg>
+      <span><span class="brand-name">Nusa<em>Stat</em></span><br><span class="brand-tag">Portal Statistik Indonesia</span></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="penduduk.html">Penduduk</a>
+      <a href="ekonomi.html">Ekonomi</a>
+      <a href="ketenagakerjaan.html">Ketenagakerjaan</a>
+      <a href="harga.html">Harga</a>
+      <a href="sosial.html">Sosial</a>
+      <a href="daerah.html">Daerah</a>
+      <a href="peta.html">Peta</a>
+      <a href="sumber.html">Sumber</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <h1>Ketenagakerjaan</h1>
+      <p class="lede">Pada Agustus 2025, <strong>154,00 juta</strong> penduduk masuk angkatan kerja. Sebanyak <strong>146,54 juta</strong> bekerja dan <strong>7,46 juta</strong> menganggur — tingkat pengangguran terbuka <strong>4,85%</strong>, terendah sejak 2019.</p>
+    </div>
+
+    <section>
+      <div class="kpi-grid" style="margin-top:0">
+        <article class="kpi">
+          <p class="kpi-label">Angkatan kerja</p>
+          <p class="kpi-value">154,00 <small>juta</small></p>
+          <p class="kpi-note">TPAK 70,59% dari penduduk usia kerja.</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Bekerja</p>
+          <p class="kpi-value">146,54 <small>juta</small></p>
+          <p class="kpi-note">95,16% dari angkatan kerja.</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Menganggur</p>
+          <p class="kpi-value">7,46 <small>juta</small></p>
+          <p class="kpi-note">TPT 4,85%, turun dari 4,91% setahun lalu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <p class="chart-title">Tingkat pengangguran terbuka, Agustus</p>
+        <p class="chart-sub">Persen · Sakernas BPS, 2020–2025</p>
+        <canvas id="chart-tpt" class="chart" aria-label="Grafik tingkat pengangguran terbuka 2020 sampai 2025"></canvas>
+        <p class="source">TPT Agustus 2020 (7,07%) adalah puncak pandemi; sejak itu turun lima tahun berturut-turut.</p>
+      </article>
+      <article class="card">
+        <h2 style="margin-top:0">Membaca TPT dengan benar</h2>
+        <ul class="tight">
+          <li><strong>TPT 4,85%</strong> berarti 4,85 dari setiap 100 orang angkatan kerja tidak bekerja dan sedang mencari pekerjaan.</li>
+          <li><strong>TPAK 70,59%</strong> berarti 70,59 dari setiap 100 penduduk usia kerja (15 tahun ke atas) aktif secara ekonomi.</li>
+          <li>TPT turun bukan hanya karena lapangan kerja bertambah — sebagian karena angkatan kerja tumbuh lebih lambat dari penduduk bekerja.</li>
+          <li>Angka ini <strong>bukan</strong> hitungan orang yang tidak punya penghasilan sama sekali: pekerja informal dan setengah menganggur dihitung sebagai bekerja.</li>
+        </ul>
+        <p class="source">Sumber: BPS, Survei Angkatan Kerja Nasional (Sakernas) Agustus 2025.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>TPT Agustus, 2020–2025</h2>
+      <p class="section-note">Klik judul kolom untuk mengurutkan, atau unduh tabelnya.</p>
+      <div class="table-tools">
+        <button type="button" class="btn small" id="labor-csv">Unduh CSV</button>
+      </div>
+      <div class="card table-scroll">
+        <table class="sortable" id="labor-table">
+          <thead>
+            <tr>
+              <th data-sort="year" data-type="number">Tahun (Agustus)</th>
+              <th class="num" data-sort="tpt" data-type="number">TPT (%)</th>
+              <th class="num" data-sort="change" data-type="number">Perubahan (poin)</th>
+            </tr>
+          </thead>
+          <tbody id="labor-body"></tbody>
+        </table>
+      </div>
+      <p class="source">Sumber: BPS, Sakernas Agustus. Perubahan = selisih terhadap Agustus tahun sebelumnya.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>NusaStat</h3>
+        <p>Portal statistik Indonesia yang orisinal: angka resmi BPS 2025, disajikan ulang dengan desain, grafik, dan penjelasan kami sendiri.</p>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="penduduk.html">Penduduk</a></li>
+          <li><a href="ekonomi.html">Ekonomi</a></li>
+          <li><a href="ketenagakerjaan.html">Ketenagakerjaan</a></li>
+          <li><a href="harga.html">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lainnya</h3>
+        <ul>
+          <li><a href="sosial.html">Sosial</a></li>
+          <li><a href="daerah.html">Daerah</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="sumber.html">Sumber &amp; metodologi</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Sumber data: Badan Pusat Statistik (BPS), publikasi dan Berita Resmi Statistik 2025–2026. NusaStat bukan situs resmi BPS. Dibangun sebagai entri kompetisi Make the Best National Statistics Site di make.fun.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { LABOR } from './data.js';
+import { drawLine } from './charts.js';
+import { initCommon, enableCsvDownload } from './site.js';
+
+initCommon();
+drawLine(document.getElementById('chart-tpt'), LABOR.tptSeries, { color: '#d95f4b', showValues: true, yMin: 4, yMax: 8 });
+
+const body = document.getElementById('labor-body');
+LABOR.tptSeries.forEach((p, i) => {
+  const prev = i === 0 ? null : LABOR.tptSeries[i - 1].value;
+  const change = prev === null ? '—' : (p.value - prev).toFixed(2).replace('.', ',').replace('-', '−');
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td data-key="year">${p.year}</td>` +
+    `<td class="num" data-key="tpt">${p.value.toFixed(2).replace('.', ',')}</td>` +
+    `<td class="num" data-key="change">${change}</td>`;
+  body.appendChild(tr);
+});
+enableCsvDownload('labor-csv', 'labor-table', 'nusastat-tpt-2020-2025.csv');
+</script>
+</body>
+</html>

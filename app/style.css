@@ -1,0 +1,259 @@
+/* NusaStat — style.css
+   Identitas visual situs: teal dalam + amber di atas kertas hangat,
+   tipografi sistem tanpa unduhan font. Satu stylesheet untuk semua
+   halaman; tata letak ponsel di bawah 720px. */
+
+:root {
+  --teal: #0e7c86;
+  --teal-dark: #0c4a56;
+  --teal-deep: #083038;
+  --amber: #e8a33d;
+  --amber-soft: #fdf3dd;
+  --coral: #d95f4b;
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --ink: #1c2b2e;
+  --muted: #5a6b6e;
+  --line: #e2ddd2;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--teal-dark); }
+a:hover { color: var(--teal); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Kepala situs */
+.sitehead {
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 14px 0 0;
+}
+.sitehead .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.brand svg { flex: none; }
+.brand-name { font-size: 26px; font-weight: 800; letter-spacing: .5px; line-height: 1.1; }
+.brand-name em { font-style: normal; color: var(--amber); }
+.brand-tag { font-size: 12.5px; color: #bcd6d8; margin: 0; }
+.mainnav { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 10px 0 0; }
+.mainnav a {
+  color: #d8e8e9;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 11px;
+  border-radius: 8px 8px 0 0;
+}
+.mainnav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.mainnav a[aria-current="page"] { background: var(--paper); color: var(--teal-deep); }
+
+/* Pahlawan beranda */
+.hero {
+  background: linear-gradient(180deg, var(--teal-deep), var(--teal-dark));
+  color: #fff;
+  padding: 16px 0 20px;
+}
+.hero h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; max-width: 1040px; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero p { color: #cfe0e1; max-width: 720px; margin: 0 0 18px; }
+.hero .edition {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--teal-deep);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--teal-deep);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 15px;
+}
+.btn:hover { background: #f2b45c; color: var(--teal-deep); }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.btn.small { padding: 7px 12px; font-size: 13.5px; }
+
+/* Kartu angka utama */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: -22px 0 26px;
+  position: relative;
+}
+.kpi {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px 14px;
+  box-shadow: 0 2px 6px rgba(8,48,56,.06);
+}
+.kpi .kpi-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 0 0 4px; }
+.kpi .kpi-value { font-size: 34px; font-weight: 900; letter-spacing: -.5px; color: var(--teal-dark); line-height: 1.05; }
+.kpi .kpi-value small { font-size: 16px; font-weight: 700; }
+.kpi .kpi-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.kpi .kpi-link { font-size: 13.5px; font-weight: 600; }
+
+/* Kartu grafik + peta di sampul: kanvas sampul lebih pendek supaya
+   grafik dan peta muat di dalam tangkapan layar 1280x800. */
+.cover #chart-gdp { height: 180px; }
+
+/* Kartu angka utama: enam kolom di layar lebar supaya keenam angka
+   muat dalam satu baris di sampul. */
+@media (min-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kpi { padding: 14px; }
+  .kpi .kpi-value { font-size: 26px; }
+}
+
+/* Pembatas motif batik (kawung) di bawah pahlawan beranda */
+.batik {
+  height: 18px;
+  background-color: var(--teal-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke='%23e8a33d' stroke-width='1.4' opacity='0.85'%3E%3Ccircle cx='9' cy='9' r='7'/%3E%3Ccircle cx='27' cy='9' r='7'/%3E%3Ccircle cx='18' cy='0' r='7'/%3E%3Ccircle cx='18' cy='18' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Peta petak */
+.tilemap { width: 100%; height: auto; display: block; }
+.tilemap .tile-label { fill: #ffffff; font-size: 10px; font-weight: 700; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.tilemap.large .tile-label { font-size: 10px; }
+.tilemap g[data-province] { cursor: pointer; outline: none; }
+.tilemap g[data-province]:focus .tile-rect { stroke: #083038; stroke-width: 3; }
+.tilemap g[data-province].selected .tile-rect { stroke: #083038; stroke-width: 3; }
+.tilemap g[data-province]:hover .tile-rect { stroke: #e8a33d; stroke-width: 2.5; }
+
+/* Baris total di kaki tabel */
+tfoot td { font-weight: 700; background: #eef4f4; }
+
+/* Bagian halaman */
+main .wrap { padding-top: 26px; padding-bottom: 10px; }
+.pagehead { margin: 6px 0 20px; }
+.pagehead h1 { font-size: 30px; margin: 0 0 6px; color: var(--teal-deep); }
+.pagehead p { color: var(--muted); margin: 0; max-width: 720px; }
+.lede { font-size: 17.5px; color: #33474a; max-width: 760px; }
+section { margin-bottom: 30px; }
+h2 { font-size: 22px; color: var(--teal-deep); margin: 0 0 8px; }
+h3 { font-size: 17px; color: var(--teal-deep); margin: 0 0 6px; }
+.section-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; max-width: 760px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 2px 6px rgba(8,48,56,.05);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-2 .card h3 { margin-bottom: 4px; }
+.chart { width: 100%; height: 260px; display: block; }
+.chart.tall { height: 320px; }
+.chart-title { font-weight: 700; margin: 0 0 2px; }
+.chart-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Tabel */
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+thead th { background: #eef4f4; color: var(--teal-deep); font-size: 13.5px; }
+tbody tr:hover { background: #f4f1e8; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.sortable th[data-sort] { cursor: pointer; }
+table.sortable th[data-sort]:hover { background: #e2eeee; }
+.table-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.table-tools input[type="search"], .table-tools select {
+  font: inherit; font-size: 14.5px; padding: 8px 10px;
+  border: 1px solid #c9c2b2; border-radius: 8px; background: #fff; color: var(--ink);
+}
+.table-tools input[type="search"] { min-width: 220px; }
+
+/* Tab dan pengalih */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabs button, .seg button {
+  font: inherit; font-size: 14px; font-weight: 600;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #c9c2b2; background: #fff; color: var(--teal-dark);
+}
+.tabs button.active, .seg button.active { background: var(--teal-dark); color: #fff; border-color: var(--teal-dark); }
+.seg { display: inline-flex; gap: 6px; margin: 0 0 10px; }
+
+/* Daftar dan sorotan */
+ul.tight { margin: 6px 0; padding-left: 20px; }
+ul.tight li { margin-bottom: 6px; }
+.release-list { list-style: none; margin: 0; padding: 0; }
+.release-list li {
+  display: flex; gap: 12px; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px;
+}
+.release-list li:last-child { border-bottom: 0; }
+.release-list .when { color: var(--muted); white-space: nowrap; font-size: 13.5px; }
+.source { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.callout {
+  background: var(--amber-soft);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+.callout p { margin: 0; }
+.calc { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.calc label { font-size: 13.5px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+.calc input, .calc select {
+  font: inherit; font-size: 15px; padding: 8px 10px;
+  border: 1px solid #c9c2b2; border-radius: 8px; background: #fff; color: var(--ink);
+}
+.calc-result { font-size: 15px; margin: 12px 0 0; min-height: 24px; }
+.compare { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+.compare label { font-size: 13.5px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+.compare select {
+  font: inherit; font-size: 15px; padding: 8px 10px;
+  border: 1px solid #c9c2b2; border-radius: 8px; background: #fff; color: var(--ink);
+}
+
+/* Kaki situs */
+.sitefoot { background: var(--teal-deep); color: #cfe0e1; margin-top: 34px; padding: 26px 0 30px; font-size: 14px; }
+.sitefoot a { color: #fff; }
+.sitefoot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
+.sitefoot h3 { color: #fff; font-size: 15px; margin: 0 0 8px; }
+.sitefoot ul { list-style: none; margin: 0; padding: 0; }
+.sitefoot li { margin-bottom: 5px; }
+.sitefoot .fine { border-top: 1px solid rgba(255,255,255,.18); margin-top: 20px; padding-top: 14px; font-size: 13px; color: #9dbec0; }
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: 26px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -16px; }
+  .kpi { padding: 14px; }
+  .kpi .kpi-value { font-size: 26px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .sitefoot .cols { grid-template-columns: 1fr; }
+  .mainnav a { padding: 7px 8px; font-size: 13.5px; }
+  .chart { height: 230px; }
+  .table-scroll { overflow-x: auto; }
+}
